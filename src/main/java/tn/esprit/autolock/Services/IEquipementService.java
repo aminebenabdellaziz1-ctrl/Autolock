@@ -12,4 +12,8 @@ public interface IEquipementService {
     void supprimerEquipement(Long id);
 
     List<Equipement> recupererEquipements();
+
+    void affecterEquipementAVehicule(Long idEquipement, Long idVehicule);
+
+    void desaffecterEquipementDuVehicule(Long idEquipement, Long idVehicule);
 }

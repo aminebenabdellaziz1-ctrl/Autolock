@@ -34,4 +34,18 @@ public class ContratController {
         return contratService.recupererContrats();
     }
 
+    @PutMapping("/affecterReservation/{idContrat}/{idReservation}")
+    public void affecterReservation(
+            @PathVariable Long idContrat,
+            @PathVariable Long idReservation) {
+
+        contratService.affecterReservationAContrat(idContrat, idReservation);
+    }
+
+    @PutMapping("/desaffecterReservation/{idContrat}")
+    public void desaffecterReservation(@PathVariable Long idContrat) {
+
+        contratService.desaffecterReservationDuContrat(idContrat);
+    }
+
 }

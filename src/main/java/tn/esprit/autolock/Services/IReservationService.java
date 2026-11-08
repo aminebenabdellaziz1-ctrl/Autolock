@@ -13,4 +13,8 @@ public interface IReservationService {
     void supprimerReservation(Long id);
 
     List<Reservation> recupererReservations();
+
+    void affecterClientAReservation(Long idReservation, Long idClient);
+
+    void desaffecterClientDeReservation(Long idReservation);
 }

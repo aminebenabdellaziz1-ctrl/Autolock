@@ -34,4 +34,20 @@ public class EquipementController {
         return equipementService.recupererEquipements();
     }
 
+    @PutMapping("/affecterEquipement/{idEquipement}/{idVehicule}")
+    public void affecterEquipement(
+            @PathVariable Long idEquipement,
+            @PathVariable Long idVehicule) {
+
+        equipementService.affecterEquipementAVehicule(idEquipement, idVehicule);
+    }
+
+    @PutMapping("/desaffecterEquipement/{idEquipement}/{idVehicule}")
+    public void desaffecterEquipement(
+            @PathVariable Long idEquipement,
+            @PathVariable Long idVehicule) {
+
+        equipementService.desaffecterEquipementDuVehicule(idEquipement, idVehicule);
+    }
+
 }

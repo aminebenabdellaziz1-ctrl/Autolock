@@ -33,5 +33,12 @@ public class AgenceController {
     public List<Agence> afficherAgences() {
         return agenceService.recupererlAgences();
     }
+    @PutMapping("/affecterVehicule/{idVehicule}/{idAgence}")
+    public void affecterVehicule(
+            @PathVariable Long idVehicule,
+            @PathVariable Long idAgence) {
+
+        agenceService.affecterVehiculeAAgence(idVehicule, idAgence);
+    }
 
 }

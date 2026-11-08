@@ -34,4 +34,18 @@ public class PaimentController {
     public List<Paiment> afficherPaiments() {
         return paimentService.recupererPaiments();
     }
+
+    @PutMapping("/affecterPaiment/{idPaiement}/{idContrat}")
+    public void affecterPaiment(
+            @PathVariable Long idPaiement,
+            @PathVariable Long idContrat) {
+
+        paimentService.affecterPaimentAContrat(idPaiement, idContrat);
+    }
+
+    @PutMapping("/desaffecterPaiment/{idPaiement}")
+    public void desaffecterPaiment(@PathVariable Long idPaiement) {
+
+        paimentService.desaffecterPaimentDuContrat(idPaiement);
+    }
 }

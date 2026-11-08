@@ -13,5 +13,9 @@ public interface IAgenceService {
     void supprimerAgence(Long id);
 
     List<Agence> recupererlAgences();
+    void affecterVehiculeAAgence(Long idVehicule, Long idAgence);
+
+    void desaffecterVehiculeDAgence(Long idVehicule);
+
 
 }

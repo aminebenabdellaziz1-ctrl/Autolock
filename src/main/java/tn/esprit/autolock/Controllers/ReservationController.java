@@ -34,4 +34,18 @@ public class ReservationController {
         return reservationService.recupererReservations();
     }
 
+    @PutMapping("/affecterClient/{idReservation}/{idClient}")
+    public void affecterClient(
+            @PathVariable Long idReservation,
+            @PathVariable Long idClient) {
+
+        reservationService.affecterClientAReservation(idReservation, idClient);
+    }
+
+    @PutMapping("/desaffecterClient/{idReservation}")
+    public void desaffecterClient(@PathVariable Long idReservation) {
+
+        reservationService.desaffecterClientDeReservation(idReservation);
+    }
+
 }

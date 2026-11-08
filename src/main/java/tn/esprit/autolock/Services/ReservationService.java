@@ -2,7 +2,9 @@ package tn.esprit.autolock.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autolock.Repositories.ClientRepository;
 import tn.esprit.autolock.Repositories.ReservationRepository;
+import tn.esprit.autolock.entities.Client;
 import tn.esprit.autolock.entities.Reservation;
 
 import java.util.List;
@@ -12,6 +14,7 @@ import java.util.List;
 public class ReservationService implements IReservationService {
 
     private ReservationRepository reservationRepo;
+    private ClientRepository clientRepo;
 
     @Override
     public Reservation ajouterReservation(Reservation reservation) {
@@ -32,4 +35,31 @@ public class ReservationService implements IReservationService {
     public List<Reservation> recupererReservations() {
         return reservationRepo.findAll();
     }
+
+    @Override
+    public void affecterClientAReservation(Long idReservation, Long idClient) {
+
+        Reservation reservation = reservationRepo.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Reservation introuvable"));
+
+        Client client = clientRepo.findById(idClient)
+                .orElseThrow(() -> new RuntimeException("Client introuvable"));
+
+        reservation.setClient(client);
+
+        reservationRepo.save(reservation);
+    }
+
+    @Override
+    public void desaffecterClientDeReservation(Long idReservation) {
+
+        Reservation reservation = reservationRepo.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Reservation introuvable"));
+
+        reservation.setClient(null);
+
+        reservationRepo.save(reservation);
+    }
+
+
 }

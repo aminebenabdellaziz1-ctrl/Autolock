@@ -13,4 +13,8 @@ public interface IPaimentService {
     void supprimerPaiment(Long id);
 
     List<Paiment> recupererPaiments();
+
+    void affecterPaimentAContrat(Long idPaiement, Long idContrat);
+
+    void desaffecterPaimentDuContrat(Long idPaiement);
 }

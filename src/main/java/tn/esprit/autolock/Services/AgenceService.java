@@ -64,6 +64,18 @@ public class AgenceService implements IAgenceService{
 
         vehiculeRepo.save(vehicule);
     }
+
+    // Scénario 4 : Rechercher les agences situées dans une ville donnée
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepo.findByVille(ville);
+    }
+
+    // Scénario 7 : Rechercher les agences dont le nom se termine par une chaîne saisie
+    @Override
+    public List<Agence> rechercherParNomSeTerminePar(String suffix) {
+        return agenceRepo.findByNomEndingWith(suffix);
+    }
 }
 
 

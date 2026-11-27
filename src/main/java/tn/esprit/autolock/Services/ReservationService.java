@@ -61,5 +61,27 @@ public class ReservationService implements IReservationService {
         reservationRepo.save(reservation);
     }
 
+    // Scénario 14 : Rechercher les réservations dont la date de début est postérieure à une date donnée
+    @Override
+    public List<Reservation> rechercherParDateDebutApres(java.time.LocalDate date) {
+        return reservationRepo.findByDateDebutAfter(date);
+    }
 
+    // Scénario 15 : Rechercher les réservations dont la date de fin est antérieure à une date donnée
+    @Override
+    public List<Reservation> rechercherParDateFinAvant(java.time.LocalDate date) {
+        return reservationRepo.findByDateFinBefore(date);
+    }
+
+    // Afficher les réservations effectuées par un client
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepo.getReservationsByClient(idClient);
+    }
+
+    // Compter le nombre de réservations effectuées par chaque client
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepo.countReservationsByClient();
+    }
 }

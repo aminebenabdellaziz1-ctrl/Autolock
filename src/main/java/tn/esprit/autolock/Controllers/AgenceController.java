@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolock.entities.Agence;
 import tn.esprit.autolock.Services.IAgenceService;
 
+
+
 import java.util.List;
 
 @RestController
@@ -39,6 +41,18 @@ public class AgenceController {
             @PathVariable Long idAgence) {
 
         agenceService.affecterVehiculeAAgence(idVehicule, idAgence);
+    }
+
+    // Scénario 4 : Rechercher les agences situées dans une ville donnée
+    @GetMapping("/recherche/ville")
+    public List<Agence> rechercherParVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    // Scénario 7 : Rechercher les agences dont le nom se termine par une chaîne saisie
+    @GetMapping("/recherche/nom-termine")
+    public List<Agence> rechercherParNomSeTerminePar(@RequestParam String suffix) {
+        return agenceService.rechercherParNomSeTerminePar(suffix);
     }
 
 }

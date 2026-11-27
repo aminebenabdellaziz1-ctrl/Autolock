@@ -30,4 +30,10 @@ public class MaintenanceService implements IMaintenanceService{
     public List<Maintenance> recupererMaintenances() {
         return maintenanceRepo.findAll();
     }
+
+    // Scénario 16 : Rechercher les maintenances dont la date de fin est comprise entre deux dates
+    @Override
+    public List<Maintenance> rechercherParDateFinEntre(java.time.LocalDate dateDebut, java.time.LocalDate dateFin) {
+        return maintenanceRepo.findByDateFinBetween(dateDebut, dateFin);
+    }
 }

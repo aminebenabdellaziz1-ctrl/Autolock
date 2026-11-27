@@ -17,5 +17,9 @@ public interface IAgenceService {
 
     void desaffecterVehiculeDAgence(Long idVehicule);
 
+    // Scénario 4
+    List<Agence> rechercherParVille(String ville);
 
+    // Scénario 7
+    List<Agence> rechercherParNomSeTerminePar(String suffix);
 }

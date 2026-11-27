@@ -34,4 +34,12 @@ public class MaintenanceController {
         return maintenanceService.recupererMaintenances();
     }
 
+    // Scénario 16 : Rechercher les maintenances dont la date de fin est comprise entre deux dates
+    @GetMapping("/recherche/date-fin-entre")
+    public List<Maintenance> rechercherParDateFinEntre(
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate dateDebut,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate dateFin) {
+        return maintenanceService.rechercherParDateFinEntre(dateDebut, dateFin);
+    }
+
 }
